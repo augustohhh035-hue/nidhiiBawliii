@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Really Sorry, Nidhi!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fff8f6;
+      --rose: #ff758f;
+      --rose-dark: #e6496b;
+      --rose-light: #ffe0e6;
+      --peach: #ffd6ba;
+      --lavender: #e8dff5;
+      --mint: #d8f3dc;
+      --text-main: #4a353b;
+      --text-soft: #7d636a;
+      --card-bg: #ffffff;
+      --shadow: 0 10px 25px rgba(230, 73, 107, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #fff5f7 0%, #fef2e8 50%, #f3ecfa 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 50px;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--rose-light);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: var(--rose-light);
+      color: var(--rose-dark);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: var(--rose);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 117, 143, 0.45);
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 850px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      border: 2px solid var(--rose-light);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      color: var(--rose-dark);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      color: var(--rose-dark);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    /* Cute Character SVG */
+    .cute-avatar {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 16px;
+      animation: floatBounce 3s ease-in-out infinite;
+    }
+
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Letter Box */
+    .letter-paper {
+      background: #fffdf9;
+      border: 2px dashed var(--rose);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: left;
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      line-height: 1.45;
+      color: #4a353b;
+      margin: 20px 0;
+      box-shadow: inset 0 0 15px rgba(255, 117, 143, 0.08);
+    }
+
+    /* Interactive Envelope */
+    .envelope-box {
+      margin: 26px auto 10px;
+      max-width: 420px;
+      background: var(--rose-light);
+      border-radius: 20px;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      border: 2px solid var(--rose);
+    }
+
+    .envelope-box:hover {
+      transform: scale(1.02);
+    }
+
+    .secret-note {
+      display: none;
+      margin-top: 14px;
+      background: #fff;
+      padding: 16px;
+      border-radius: 14px;
+      color: var(--rose-dark);
+      font-weight: 700;
+    }
+
+    .envelope-box.open .secret-note {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    /* Page 2: 3D Flip Cards */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin: 22px 0 32px;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 190px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .flip-front {
+      background: #ffffff;
+      border: 2px solid var(--rose-light);
+      color: var(--rose-dark);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .flip-front span {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: #ffffff;
+      transform: rotateY(180deg);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    /* Scrapbook Section */
+    .scrapbook {
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--lavender);
+    }
+
+    .memory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .memory-item {
+      background: #fcf8ff;
+      border-left: 5px solid var(--rose);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .memory-input-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .memory-input-group input {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 16px;
+      border: 2px solid var(--rose-light);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    /* Page 3: Sorry Multiplier & Promises */
+    .counter-box {
+      background: #fff;
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .sorry-count {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+      margin: 10px 0;
+    }
+
+    .sorry-wall {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 18px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .sorry-pill {
+      background: var(--rose-light);
+      color: var(--rose-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .promise-card {
+      background: #fff;
+      border: 2px solid var(--peach);
+      border-radius: 20px;
+      padding: 20px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .promise-card.sealed {
+      border-color: #52b788;
+      background: #f4fff8;
+    }
+
+    .seal-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--rose-light);
+      color: var(--rose-dark);
+    }
+
+    .promise-card.sealed .seal-badge {
+      background: #52b788;
+      color: #fff;
+    }
+
+    /* Page 4: Forgiveness Finale */
+    .forgive-arena {
+      position: relative;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .btn-main {
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 117, 143, 0.4);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-main:hover {
+      background: var(--rose-dark);
+      transform: scale(1.05);
+    }
+
+    .btn-dodge {
+      background: #e9ecef;
+      color: #495057;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.18s ease;
+    }
+
+    .certificate {
+      display: none;
+      background: #fffdf7;
+      border: 6px double var(--rose);
+      border-radius: 24px;
+      padding: 30px 22px;
+      margin-top: 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .certificate.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .page-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <button class="nav-btn active" onclick="showPage(1)">1. I'm Sorry Nidhi</button>
+    <button class="nav-btn" onclick="showPage(2)">2. Why You Matter</button>
+    <button class="nav-btn" onclick="showPage(3)">3. Wall of Sorrys</button>
+    <button class="nav-btn" onclick="showPage(4)">4. Forgive Me?</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- PAGE 1: SINCERE APOLOGY -->
+    <section id="page-1" class="page active">
+      <div class="hero-card">
+        <div class="cute-avatar">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="65" r="42" fill="#FFE5EC" stroke="#FF758F" stroke-width="4"/>
+            <circle cx="32" cy="32" r="14" fill="#FFE5EC" stroke="#FF758F" stroke-width="4"/>
+            <circle cx="88" cy="32" r="14" fill="#FFE5EC" stroke="#FF758F" stroke-width="4"/>
+            <circle cx="46" cy="60" r="5" fill="#4A353B"/>
+            <circle cx="74" cy="60" r="5" fill="#4A353B"/>
+            <circle cx="44" cy="58" r="2" fill="#FFFFFF"/>
+            <circle cx="72" cy="58" r="2" fill="#FFFFFF"/>
+            <ellipse cx="38" cy="70" rx="6" ry="3.5" fill="#FFB3C6"/>
+            <ellipse cx="82" cy="70" rx="6" ry="3.5" fill="#FFB3C6"/>
+            <path d="M52 75 Q60 69 68 75" stroke="#4A353B" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M60 86 C55 80, 45 84, 52 93 L60 100 L68 93 C75 84, 65 80, 60 86 Z" fill="#FF758F"/>
+          </svg>
+        </div>
+        <h1>I'm Really Sorry, Nidhi!</h1>
+        <p class="subtitle">
+          Teri narazgi mujhse bilkul bardaasht nahi hoti. Tu meri sabse close friend hai, aur tujhe hurt karna meri sabse badi galti thi.
+        </p>
+
+        <div class="letter-paper">
+          Dear Nidhi,<br><br>
+          Mujhe pata hai maine galti ki hai aur tera gussa hona bilkul sahi hai. Par sach kahun toh tere bina sab kuch adhoora lagta hai. Hamari dosti mere liye duniya ki sabse precious cheez hai. Please ek baar maaf kar de apni is pagal bestie/dost ko! Main promise karta/karti hoon aage se aisi galti kabhi nahi hogi.<br><br>
+          — Tera/Teri Guilty Best Friend
+        </div>
+
+        <div class="envelope-box" onclick="this.classList.toggle('open')">
+          <strong>📩 Tap to Open a Secret Note for Nidhi</strong>
+          <div class="secret-note">
+            "Chahe kitni bhi ladai ho jaye, tu hamesha meri #1 Best Friend rahegi! Ab thoda sa smile kar de please!"
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <span></span>
+        <button class="btn-main" onclick="showPage(2)">Next: Why You Matter &rarr;</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: WHY YOU MATTER & MEMORIES -->
+    <section id="page-2" class="page">
+      <div class="hero-card">
+        <h2>Why You're Irreplaceable, Nidhi</h2>
+        <p class="subtitle">Tap on each card below to flip it and see why your friendship means the world to me!</p>
+
+        <div class="grid-cards">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front"><span>🌟</span>My Constant Support</div>
+              <div class="flip-back">Jab bhi life mein kuch galat hota hai, sabse pehle tera hi khayal aata hai kyunki tu hamesha samajhti hai.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front"><span>😂</span>Endless Laughs</div>
+              <div class="flip-back">Hamare bina matlab ke jokes aur pagalpan ke bina mera din bilkul boring hota hai.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front"><span>🤫</span>My Secret Keeper</div>
+              <div class="flip-back">Mere saare secrets aur bina filter wali baatein sirf tere paas hi safe rehti hain.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front"><span>💖</span>Purest Heart</div>
+              <div class="flip-back">Gussa thoda jaldi aata hai tujhe, par dil ki sabse saaf aur caring insaan tu hi hai!</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front"><span>🍕</span>Partner in Crime</div>
+              <div class="flip-back">Har random plan, outing, aur bakwaas idea tere bina adhoora hai.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front"><span>🌈</span>Forever Bestie</div>
+              <div class="flip-back">Kitne bhi log aayein ya jayein, Nidhi ki jagah koi kabhi nahi le sakta!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scrapbook">
+          <h3>📌 Our Friendship Scrapbook</h3>
+          <div class="memory-list" id="memory-list">
+            <div class="memory-item">✨ Woh din jab hum bina kisi reason ke itna hasse ki pet mein dard ho gaya!</div>
+            <div class="memory-item">✨ Hamari lambi baatein aur duniya bhar ki gossip sessions.</div>
+          </div>
+          <div class="memory-input-group">
+            <input type="text" id="new-memory" placeholder="Add a special memory or note for Nidhi..." />
+            <button class="btn-main" onclick="addMemory()">Pin Memory</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="nav-btn" onclick="showPage(1)">&larr; Back</button>
+        <button class="btn-main" onclick="showPage(3)">Next: Wall of Sorrys &rarr;</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: WALL OF SORRYS & PROMISES -->
+    <section id="page-3" class="page">
+      <div class="counter-box">
+        <h2>The Infinite Wall of Sorrys</h2>
+        <p class="subtitle">Ek sorry kaafi nahi hai, isliye jitni baar chahe niche button daba!</p>
+        <div class="sorry-count" id="sorry-counter">100</div>
+        <button class="btn-main" onclick="multiplySorry()">Multiply My Sorrys (+50) 💖</button>
+
+        <div class="sorry-wall" id="sorry-wall">
+          <span class="sorry-pill">I'm Sorry Nidhi! 🥺</span>
+          <span class="sorry-pill">Maaf kar de Nidhi! 🙏</span>
+          <span class="sorry-pill">Lo siento, Nidhi! 💕</span>
+          <span class="sorry-pill">Pardon, Nidhi! 🌸</span>
+          <span class="sorry-pill">Gomen nasai, Nidhi! ✨</span>
+          <span class="sorry-pill">Mianhae, Nidhi! 🫶</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2>My Pinky Promises to You</h2>
+        <p class="subtitle">Tap each promise card to stamp and seal it!</p>
+
+        <div class="promise-grid">
+          <div class="promise-card" onclick="toggleSeal(this)">
+            <strong>🤞 Promise #1</strong>
+            <p>Teri baat hamesha dhyan se sununga aur kabhi tujhe taken for granted nahi lunga.</p>
+            <span class="seal-badge">Tap to Seal</span>
+          </div>
+
+          <div class="promise-card" onclick="toggleSeal(this)">
+            <strong>🍫 Promise #2</strong>
+            <p>Agli baar jab milenge toh teri favorite treat aur chocolate meri taraf se pakka!</p>
+            <span class="seal-badge">Tap to Seal</span>
+          </div>
+
+          <div class="promise-card" onclick="toggleSeal(this)">
+            <strong>💬 Promise #3</strong>
+            <p>Koi bhi misunderstanding hogi toh chup rehne ke bajaye turant sort out karenge.</p>
+            <span class="seal-badge">Tap to Seal</span>
+          </div>
+
+          <div class="promise-card" onclick="toggleSeal(this)">
+            <strong>🛡️ Promise #4</strong>
+            <p>Hamesha teri side rahunga, chahe kuch bhi ho jaye!</p>
+            <span class="seal-badge">Tap to Seal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="nav-btn" onclick="showPage(2)">&larr; Back</button>
+        <button class="btn-main" onclick="showPage(4)">Next: Final Question &rarr;</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: FORGIVENESS FINALE -->
+    <section id="page-4" class="page">
+      <div class="hero-card">
+        <h2>So Nidhi... Do You Forgive Me? 🥺</h2>
+        <p class="subtitle" id="plead-text">Ab gussa thook bhi de aur haan bol de please!</p>
+
+        <div class="forgive-arena">
+          <button class="btn-main" onclick="forgiveSuccess()">Yes, I Forgive You! 💖</button>
+          <button class="btn-dodge" id="dodge-btn" onmouseover="dodgeButton()" onclick="dodgeButton()">Still Mad 😤</button>
+        </div>
+
+        <div class="certificate" id="certificate">
+          <h2>🏆 Official Best Friend Certificate 🏆</h2>
+          <p style="margin: 12px 0; font-size: 1.1rem;">
+            This certifies that <strong>NIDHI</strong> has officially forgiven her goofy friend and holds the lifetime title of <strong>World's Best & Most Big-Hearted Bestie</strong>!
+          </p>
+          <p style="color: var(--rose-dark); font-weight: 700; margin-top: 10px;">
+            Status: Friendship Restored 1000% ✨
+          </p>
+        </div>
+      </div>
+
+      <div class="page-footer-nav">
+        <button class="nav-btn" onclick="showPage(3)">&larr; Back</button>
+        <span></span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Switch between the 4 pages
+    function showPage(pageNum) {
+      document.querySelectorAll('.page').forEach((page, idx) => {
+        page.classList.toggle('active', idx + 1 === pageNum);
+      });
+      document.querySelectorAll('.navbar .nav-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx + 1 === pageNum);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Add memory to scrapbook
+    function addMemory() {
+      const input = document.getElementById('new-memory');
+      const text = input.value.trim();
+      if (!text) return;
+      const item = document.createElement('div');
+      item.className = 'memory-item';
+      item.textContent = '✨ ' + text;
+      document.getElementById('memory-list').appendChild(item);
+      input.value = '';
+    }
+
+    // Multiply Sorrys on Page 3
+    let count = 100;
+    const phrases = [
+      "Sorry Nidhi! 🥺",
+      "Maaf kar de yaar! 💖",
+      "Bestie please smile! 🌸",
+      "I'm Really Sorry! 🙏",
+      "Tu best hai Nidhi! ✨",
+      "Sorry x1000 Nidhi! 🫶"
+    ];
+
+    function multiplySorry() {
+      count += 50;
+      document.getElementById('sorry-counter').textContent = count;
+      const wall = document.getElementById('sorry-wall');
+      for (let i = 0; i < 6; i++) {
+        const pill = document.createElement('span');
+        pill.className = 'sorry-pill';
+        pill.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+        wall.prepend(pill);
+      }
+    }
+
+    // Seal Pinky Promise cards
+    function toggleSeal(card) {
+      card.classList.toggle('sealed');
+      const badge = card.querySelector('.seal-badge');
+      badge.textContent = card.classList.contains('sealed') ? 'SEALED ✔' : 'Tap to Seal';
+    }
+
+    // Dodge button on Page 4
+    const pleadMessages = [
+      "Arre Nidhi, 'Still Mad' button kaam nahi karega! 😜",
+      "Itna gussa sehat ke liye acha nahi hota! 🥺",
+      "Maan jaa na Nidhi please! 🌸",
+      "Chocolate khilaunga bby , ab toh Yes dabaa de! 🍫"
+    ];
+    let dodgeIndex = 0;
+
+    function dodgeButton() {
+      const btn = document.getElementById('dodge-btn');
+      const x = Math.floor(Math.random() * 180) - 90;
+      const y = Math.floor(Math.random() * 90) - 45;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+      document.getElementById('plead-text').textContent = pleadMessages[dodgeIndex % pleadMessages.length];
+      dodgeIndex++;
+    }
+
+    // Forgive success celebration
+    function forgiveSuccess() {
+      document.getElementById('certificate').classList.add('show');
+      document.getElementById('dodge-btn').style.display = 'none';
+      document.getElementById('plead-text').textContent = "YAYYY! Thank you Nidhi! You are the best! 🎉💖";
+    }
+  </script>
+</body>
+</html>
+
+</html>
